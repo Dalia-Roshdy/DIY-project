@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 
 class ZipOutOfDeliveryAreaModel
     extends FlutterFlowModel<ZipOutOfDeliveryAreaWidget> {
+  ///  Local state fields for this component.
+
+  String msgText = 'Delivery Message';
+
   @override
   void initState(BuildContext context) {}
 

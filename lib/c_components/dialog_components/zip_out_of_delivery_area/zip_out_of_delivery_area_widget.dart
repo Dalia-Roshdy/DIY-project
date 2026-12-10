@@ -8,7 +8,12 @@ import 'zip_out_of_delivery_area_model.dart';
 export 'zip_out_of_delivery_area_model.dart';
 
 class ZipOutOfDeliveryAreaWidget extends StatefulWidget {
-  const ZipOutOfDeliveryAreaWidget({super.key});
+  const ZipOutOfDeliveryAreaWidget({
+    super.key,
+    required this.msg,
+  });
+
+  final String? msg;
 
   @override
   State<ZipOutOfDeliveryAreaWidget> createState() =>
@@ -82,18 +87,21 @@ class _ZipOutOfDeliveryAreaWidgetState
                   width: 120.0,
                   height: 120.0,
                   decoration: BoxDecoration(
-                    color: FlutterFlowTheme.of(context).warning,
+                    color: FlutterFlowTheme.of(context).error,
                     shape: BoxShape.circle,
                   ),
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: Icon(
-                    Icons.priority_high,
-                    color: FlutterFlowTheme.of(context).primaryText,
-                    size: 45.0,
+                    Icons.close,
+                    color: FlutterFlowTheme.of(context).secondary,
+                    size: 55.0,
                   ),
                 ),
                 AutoSizeText(
-                  ' Delivery Area Not Available\n\nSorry, we currently do not deliver to this ZIP code. We plan to expand our delivery area in a future phase.',
+                  valueOrDefault<String>(
+                    widget.msg,
+                    'message',
+                  ),
                   textAlign: TextAlign.center,
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.outfit(

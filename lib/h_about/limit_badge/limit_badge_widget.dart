@@ -43,7 +43,7 @@ class _LimitBadgeWidgetState extends State<LimitBadgeWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 92.27,
+      height: 110.0,
       decoration: BoxDecoration(
         color: FlutterFlowTheme.of(context).secondaryBackground,
         shape: BoxShape.rectangle,
@@ -52,8 +52,9 @@ class _LimitBadgeWidgetState extends State<LimitBadgeWidget> {
           width: 1.0,
         ),
       ),
+      alignment: AlignmentDirectional(-1.0, 0.0),
       child: Padding(
-        padding: EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(10.0),
         child: Container(
           child: Wrap(
             spacing: 0.0,
@@ -82,7 +83,7 @@ class _LimitBadgeWidgetState extends State<LimitBadgeWidget> {
                         widget.text,
                         'DIRTY AIR FILTER (CHECK/REPLACE BEFORE DIAGNOSIS).',
                       ),
-                      maxLines: 4,
+                      maxLines: 5,
                       style: FlutterFlowTheme.of(context).labelSmall.override(
                             fontFamily:
                                 FlutterFlowTheme.of(context).labelSmallFamily,
@@ -90,7 +91,7 @@ class _LimitBadgeWidgetState extends State<LimitBadgeWidget> {
                             fontSize: 18.0,
                             letterSpacing: 0.0,
                             fontWeight: FontWeight.bold,
-                            lineHeight: 1.2,
+                            lineHeight: 1.0,
                             useGoogleFonts: !FlutterFlowTheme.of(context)
                                 .labelSmallIsCustom,
                           ),

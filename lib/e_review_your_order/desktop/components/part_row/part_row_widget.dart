@@ -148,7 +148,7 @@ class _PartRowWidgetState extends State<PartRowWidget> {
                         ),
                       ),
                     Container(
-                      width: 80.0,
+                      width: 100.13,
                       decoration: BoxDecoration(),
                       alignment: AlignmentDirectional(0.0, 0.0),
                       child: Container(

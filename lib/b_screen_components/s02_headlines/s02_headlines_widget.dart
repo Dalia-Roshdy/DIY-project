@@ -1,3 +1,4 @@
+import '/components/google_analytics_acknowledge_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -273,13 +274,73 @@ class _S02HeadlinesWidgetState extends State<S02HeadlinesWidget>
             ),
             Container(
               width: double.infinity,
-              height: 50.0,
               decoration: BoxDecoration(),
+              child: Builder(
+                builder: (context) => InkWell(
+                  splashColor: Colors.transparent,
+                  focusColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: () async {
+                    logFirebaseEvent('S02_HEADLINES_COMP_Text_dnszr40m_ON_TAP');
+                    logFirebaseEvent('RichText_alert_dialog');
+                    await showDialog(
+                      barrierDismissible: false,
+                      context: context,
+                      builder: (dialogContext) {
+                        return Dialog(
+                          elevation: 0,
+                          insetPadding: EdgeInsets.zero,
+                          backgroundColor: Colors.transparent,
+                          alignment: AlignmentDirectional(0.0, 0.0)
+                              .resolve(Directionality.of(context)),
+                          child: GoogleAnalyticsAcknowledgeWidget(),
+                        );
+                      },
+                    );
+                  },
+                  child: RichText(
+                    textScaler: MediaQuery.of(context).textScaler,
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text:
+                              'We use Google Analytics by Google LLC (\"Google\").',
+                          style: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .override(
+                                fontFamily: FlutterFlowTheme.of(context)
+                                    .bodyMediumFamily,
+                                fontSize: 18.0,
+                                letterSpacing: 0.0,
+                                useGoogleFonts: !FlutterFlowTheme.of(context)
+                                    .bodyMediumIsCustom,
+                              ),
+                        ),
+                        TextSpan(
+                          text: ' more...',
+                          style: TextStyle(
+                            color: FlutterFlowTheme.of(context).accent1,
+                          ),
+                        )
+                      ],
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
+                            fontSize: 18.0,
+                            letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
+                          ),
+                    ),
+                  ),
+                ),
+              ),
             ),
             Align(
               alignment: AlignmentDirectional(-1.0, 0.0),
               child: Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 5.0, 40.0),
+                padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 5.0, 10.0),
                 child: InkWell(
                   splashColor: Colors.transparent,
                   focusColor: Colors.transparent,
@@ -304,7 +365,7 @@ class _S02HeadlinesWidgetState extends State<S02HeadlinesWidget>
                         cursor: SystemMouseCursors.click ?? MouseCursor.defer,
                         child: Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
-                              10.0, 30.0, 10.0, 30.0),
+                              10.0, 20.0, 10.0, 20.0),
                           child: Row(
                             mainAxisSize: MainAxisSize.max,
                             mainAxisAlignment: MainAxisAlignment.spaceAround,

@@ -86,8 +86,8 @@ class _ErrorAtCheckoutWidgetState extends State<ErrorAtCheckoutWidget> {
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: Icon(
                     Icons.priority_high,
-                    color: FlutterFlowTheme.of(context).primaryText,
-                    size: 45.0,
+                    color: FlutterFlowTheme.of(context).secondary,
+                    size: 55.0,
                   ),
                 ),
                 AutoSizeText(

@@ -45,6 +45,8 @@ class IAboutDektopModel extends FlutterFlowModel<IAboutDektopWidget> {
   late LimitBadgeModel limitBadgeModel3;
   // Model for LimitBadge.
   late LimitBadgeModel limitBadgeModel4;
+  // Model for LimitBadge.
+  late LimitBadgeModel limitBadgeModel5;
 
   @override
   void initState(BuildContext context) {
@@ -66,6 +68,7 @@ class IAboutDektopModel extends FlutterFlowModel<IAboutDektopWidget> {
     limitBadgeModel2 = createModel(context, () => LimitBadgeModel());
     limitBadgeModel3 = createModel(context, () => LimitBadgeModel());
     limitBadgeModel4 = createModel(context, () => LimitBadgeModel());
+    limitBadgeModel5 = createModel(context, () => LimitBadgeModel());
   }
 
   @override
@@ -88,5 +91,6 @@ class IAboutDektopModel extends FlutterFlowModel<IAboutDektopWidget> {
     limitBadgeModel2.dispose();
     limitBadgeModel3.dispose();
     limitBadgeModel4.dispose();
+    limitBadgeModel5.dispose();
   }
 }

@@ -1157,7 +1157,7 @@ class _ReviewYourOrderDesktopWidgetState
                           ),
                         ),
                         child: Padding(
-                          padding: EdgeInsets.all(24.0),
+                          padding: EdgeInsets.all(15.0),
                           child: Container(
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
@@ -1175,7 +1175,7 @@ class _ReviewYourOrderDesktopWidgetState
                                             fontFamily:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMediumFamily,
-                                            fontSize: 18.0,
+                                            fontSize: 16.0,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.w600,
                                             lineHeight: 1.4,

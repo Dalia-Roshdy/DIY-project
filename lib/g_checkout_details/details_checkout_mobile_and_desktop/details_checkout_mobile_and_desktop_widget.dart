@@ -2,6 +2,7 @@ import '/backend/backend.dart';
 import '/backend/schema/enums/enums.dart';
 import '/backend/stripe/payment_manager.dart';
 import '/c_components/dialog_components/error_at_checkout/error_at_checkout_widget.dart';
+import '/c_components/dialog_components/zip_delivery_area/zip_delivery_area_widget.dart';
 import '/c_components/dialog_components/zip_out_of_delivery_area/zip_out_of_delivery_area_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -496,7 +497,7 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                                 updateCallback: () =>
                                                     safeSetState(() {}),
                                                 child: FormLabel2Widget(
-                                                  label: 'ZIP Code',
+                                                  label: 'Delivery ZIP Code',
                                                   isRequired: true,
                                                 ),
                                               ),
@@ -686,12 +687,9 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                         _model.checkData = false;
                                       }
                                       if (_model.checkData == false) {
-                                        logFirebaseEvent(
-                                            'Button_update_component_state');
-                                        _model.paymentInProgress = false;
-                                        _model.updatePage(() {});
                                         logFirebaseEvent('Button_alert_dialog');
                                         await showDialog(
+                                          barrierDismissible: false,
                                           context: context,
                                           builder: (dialogContext) {
                                             return Dialog(
@@ -726,6 +724,16 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                           ),
                                           singleRecord: true,
                                         ).then((s) => s.firstOrNull);
+                                        logFirebaseEvent(
+                                            'Button_firestore_query');
+                                        _model.messageList =
+                                            await querySettingsRecordOnce(
+                                          queryBuilder: (settingsRecord) =>
+                                              settingsRecord.whereIn('key', [
+                                            'zip_covered_msg',
+                                            'zip_notcovered_msg'
+                                          ]),
+                                        );
                                         if (_model.zipRecord?.zipCode == null ||
                                             _model.zipRecord?.zipCode == '') {
                                           logFirebaseEvent(
@@ -759,6 +767,7 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                           logFirebaseEvent(
                                               'Button_alert_dialog');
                                           await showDialog(
+                                            barrierDismissible: false,
                                             context: context,
                                             builder: (dialogContext) {
                                               return Dialog(
@@ -771,7 +780,15 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                                     .resolve(Directionality.of(
                                                         context)),
                                                 child:
-                                                    ZipOutOfDeliveryAreaWidget(),
+                                                    ZipOutOfDeliveryAreaWidget(
+                                                  msg: _model.messageList!
+                                                      .where((e) =>
+                                                          e.key ==
+                                                          'zip_notcovered_msg')
+                                                      .toList()
+                                                      .firstOrNull!
+                                                      .value,
+                                                ),
                                               );
                                             },
                                           );
@@ -780,6 +797,35 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                                 _model.zipRecord?.zipCode !=
                                                     '') &&
                                             _model.zipRecord!.isActive) {
+                                          logFirebaseEvent(
+                                              'Button_alert_dialog');
+                                          await showDialog(
+                                            barrierDismissible: false,
+                                            context: context,
+                                            builder: (dialogContext) {
+                                              return Dialog(
+                                                elevation: 0,
+                                                insetPadding: EdgeInsets.zero,
+                                                backgroundColor:
+                                                    Colors.transparent,
+                                                alignment: AlignmentDirectional(
+                                                        0.0, 0.0)
+                                                    .resolve(Directionality.of(
+                                                        context)),
+                                                child: ZipDeliveryAreaWidget(
+                                                  zipInfo: '',
+                                                  msg: _model.messageList!
+                                                      .where((e) =>
+                                                          e.key ==
+                                                          'zip_covered_msg')
+                                                      .toList()
+                                                      .firstOrNull!
+                                                      .value,
+                                                ),
+                                              );
+                                            },
+                                          );
+
                                           logFirebaseEvent(
                                               'Button_custom_action');
                                           _model.convertedOrderLines =
@@ -1110,6 +1156,7 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                           logFirebaseEvent(
                                               'Button_alert_dialog');
                                           await showDialog(
+                                            barrierDismissible: false,
                                             context: context,
                                             builder: (dialogContext) {
                                               return Dialog(
@@ -1122,7 +1169,15 @@ class _DetailsCheckoutMobileAndDesktopWidgetState
                                                     .resolve(Directionality.of(
                                                         context)),
                                                 child:
-                                                    ZipOutOfDeliveryAreaWidget(),
+                                                    ZipOutOfDeliveryAreaWidget(
+                                                  msg: _model.messageList!
+                                                      .where((e) =>
+                                                          e.key ==
+                                                          'zip_notcovered_msg')
+                                                      .toList()
+                                                      .firstOrNull!
+                                                      .value,
+                                                ),
                                               );
                                             },
                                           );

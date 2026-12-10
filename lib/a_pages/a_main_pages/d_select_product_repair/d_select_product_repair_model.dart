@@ -2,7 +2,6 @@ import '/b_screen_components/s01_navigatio_bar/s01_navigatio_bar_widget.dart';
 import '/b_screen_components/s12_footer/s12_footer_widget.dart';
 import '/backend/backend.dart';
 import '/backend/schema/enums/enums.dart';
-import '/backend/schema/structs/index.dart';
 import '/d_select_product_repair/desktop/components/b_select_product_main/b_select_product_main_widget.dart';
 import '/d_select_product_repair/desktop/components/components/a_header_section/a_header_section_widget.dart';
 import '/d_select_product_repair/desktop/components/components/s18_filter_repair_parts_desktop/s18_filter_repair_parts_desktop_widget.dart';
@@ -29,6 +28,8 @@ class DSelectProductRepairModel
 
   ///  State fields for stateful widgets in this page.
 
+  // Stores action output result for [Firestore Query - Query a collection] action in D-Select_Product_Repair widget.
+  List<SettingsRecord>? textdata;
   // Model for S01_NavigatioBar component.
   late S01NavigatioBarModel s01NavigatioBarModel;
   // Model for Serlect_Product_Mobile component.

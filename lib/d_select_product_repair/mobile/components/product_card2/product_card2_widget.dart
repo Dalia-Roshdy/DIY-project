@@ -102,13 +102,9 @@ class _ProductCard2WidgetState extends State<ProductCard2Widget> {
                           child: Container(
                             decoration: BoxDecoration(
                               image: DecorationImage(
-                                fit: BoxFit.contain,
-                                image: Image.network(
-                                  getCORSProxyUrl(
-                                    widget.img != ''
-                                        ? widget.img
-                                        : 'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/d-i-y-a-cweb-23yv9j/assets/wi3g2isaor5f/alternator-thumbnail-400.webp',
-                                  ),
+                                fit: BoxFit.cover,
+                                image: Image.asset(
+                                  'assets/images/alternator-thumbnail-400.webp',
                                 ).image,
                               ),
                             ),

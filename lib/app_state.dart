@@ -31,17 +31,6 @@ class FFAppState extends ChangeNotifier {
       }
     });
     _safeInit(() {
-      if (prefs.containsKey('ff_User')) {
-        try {
-          final serializedData = prefs.getString('ff_User') ?? '{}';
-          _User = UserAppStateStruct.fromSerializableMap(
-              jsonDecode(serializedData));
-        } catch (e) {
-          print("Can't decode persisted data type. Error: $e.");
-        }
-      }
-    });
-    _safeInit(() {
       if (prefs.containsKey('ff_acCustomer')) {
         try {
           final serializedData = prefs.getString('ff_acCustomer') ?? '{}';
@@ -156,12 +145,10 @@ class FFAppState extends ChangeNotifier {
   UserAppStateStruct get User => _User;
   set User(UserAppStateStruct value) {
     _User = value;
-    prefs.setString('ff_User', value.serialize());
   }
 
   void updateUserStruct(Function(UserAppStateStruct) updateFn) {
     updateFn(_User);
-    prefs.setString('ff_User', _User.serialize());
   }
 
   AcCustomerDataStruct _acCustomer = AcCustomerDataStruct();
@@ -273,6 +260,12 @@ class FFAppState extends ChangeNotifier {
 
   void insertAtIndexInContCardList(int index, PartCardDTOStruct value) {
     ContCardList.insert(index, value);
+  }
+
+  bool _DeliveryAccept = false;
+  bool get DeliveryAccept => _DeliveryAccept;
+  set DeliveryAccept(bool value) {
+    _DeliveryAccept = value;
   }
 }
 

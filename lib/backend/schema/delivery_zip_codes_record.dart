@@ -25,15 +25,15 @@ class DeliveryZipCodesRecord extends FirestoreRecord {
   bool get isActive => _isActive ?? false;
   bool hasIsActive() => _isActive != null;
 
-  // "nearestLocker" field.
-  bool? _nearestLocker;
-  bool get nearestLocker => _nearestLocker ?? false;
-  bool hasNearestLocker() => _nearestLocker != null;
+  // "lockerAddress" field.
+  String? _lockerAddress;
+  String get lockerAddress => _lockerAddress ?? '';
+  bool hasLockerAddress() => _lockerAddress != null;
 
   void _initializeFields() {
     _zipCode = snapshotData['zipCode'] as String?;
     _isActive = snapshotData['isActive'] as bool?;
-    _nearestLocker = snapshotData['nearestLocker'] as bool?;
+    _lockerAddress = snapshotData['lockerAddress'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -73,13 +73,13 @@ class DeliveryZipCodesRecord extends FirestoreRecord {
 Map<String, dynamic> createDeliveryZipCodesRecordData({
   String? zipCode,
   bool? isActive,
-  bool? nearestLocker,
+  String? lockerAddress,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'zipCode': zipCode,
       'isActive': isActive,
-      'nearestLocker': nearestLocker,
+      'lockerAddress': lockerAddress,
     }.withoutNulls,
   );
 
@@ -94,12 +94,12 @@ class DeliveryZipCodesRecordDocumentEquality
   bool equals(DeliveryZipCodesRecord? e1, DeliveryZipCodesRecord? e2) {
     return e1?.zipCode == e2?.zipCode &&
         e1?.isActive == e2?.isActive &&
-        e1?.nearestLocker == e2?.nearestLocker;
+        e1?.lockerAddress == e2?.lockerAddress;
   }
 
   @override
   int hash(DeliveryZipCodesRecord? e) =>
-      const ListEquality().hash([e?.zipCode, e?.isActive, e?.nearestLocker]);
+      const ListEquality().hash([e?.zipCode, e?.isActive, e?.lockerAddress]);
 
   @override
   bool isValidKey(Object? o) => o is DeliveryZipCodesRecord;

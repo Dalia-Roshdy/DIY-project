@@ -72,6 +72,8 @@ class DetailsCheckoutMobileAndDesktopModel
   bool? checkData;
   // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
   DeliveryZipCodesRecord? zipRecord;
+  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
+  List<SettingsRecord>? messageList;
   // Stores action output result for [Backend Call - Create Document] action in Button widget.
   DeliveryZipCodesRecord? createinactivezip;
   // Stores action output result for [Custom Action - cartItemsToOrderLinesA] action in Button widget.

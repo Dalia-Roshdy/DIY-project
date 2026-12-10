@@ -4,7 +4,6 @@ import '/h_about/components/role_item/role_item_widget.dart';
 import '/h_about/limit_badge/limit_badge_widget.dart';
 import '/h_about/objective_card/objective_card_widget.dart';
 import '/h_about/scope_item/scope_item_widget.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'i_about_dektop_model.dart';
 export 'i_about_dektop_model.dart';
@@ -162,12 +161,8 @@ class _IAboutDektopWidgetState extends State<IAboutDektopWidget> {
                               width: 2.0,
                             ),
                           ),
-                          child: CachedNetworkImage(
-                            fadeInDuration: Duration(milliseconds: 0),
-                            fadeOutDuration: Duration(milliseconds: 0),
-                            imageUrl: getCORSProxyUrl(
-                              'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/d-i-y-a-cweb-23yv9j/assets/wjyafi0obppw/industrial-hvac-ductwork-web.webp',
-                            ),
+                          child: Image.asset(
+                            'assets/images/industrial-hvac-ductwork-web.webp',
                             width: 400.0,
                             height: 400.0,
                             fit: BoxFit.cover,
@@ -994,7 +989,6 @@ class _IAboutDektopWidgetState extends State<IAboutDektopWidget> {
                                         CrossAxisAlignment.center,
                                     children: [
                                       Expanded(
-                                        flex: 1,
                                         child: wrapWithModel(
                                           model: _model.limitBadgeModel1,
                                           updateCallback: () =>
@@ -1051,75 +1045,25 @@ class _IAboutDektopWidgetState extends State<IAboutDektopWidget> {
                                       ),
                                     ].divide(SizedBox(width: 16.0)),
                                   ),
-                                  Container(
-                                    height: 83.11,
-                                    decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
-                                      shape: BoxShape.rectangle,
-                                      border: Border.all(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        width: 1.0,
-                                      ),
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsets.all(16.0),
-                                      child: Container(
-                                        child: Wrap(
-                                          spacing: 0.0,
-                                          runSpacing: 0.0,
-                                          alignment: WrapAlignment.start,
-                                          crossAxisAlignment:
-                                              WrapCrossAlignment.start,
-                                          direction: Axis.horizontal,
-                                          runAlignment: WrapAlignment.start,
-                                          verticalDirection:
-                                              VerticalDirection.down,
-                                          clipBehavior: Clip.none,
-                                          children: [
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Icon(
-                                                  Icons.cancel_outlined,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .error,
-                                                  size: 20.0,
-                                                ),
-                                                Text(
-                                                  'CONDENSER FAN TURNS BUT COPPER PIPE IS COLD AND NOT \nCOOLING (REFRIGERANT/TECHNICAL ISSUE).',
-                                                  style:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .labelSmall
-                                                          .override(
-                                                            fontFamily:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .labelSmallFamily,
-                                                            fontSize: 18.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            lineHeight: 1.2,
-                                                            useGoogleFonts:
-                                                                !FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .labelSmallIsCustom,
-                                                          ),
-                                                ),
-                                              ].divide(SizedBox(width: 16.0)),
-                                            ),
-                                          ],
+                                  Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                        flex: 1,
+                                        child: wrapWithModel(
+                                          model: _model.limitBadgeModel5,
+                                          updateCallback: () =>
+                                              safeSetState(() {}),
+                                          child: LimitBadgeWidget(
+                                            text:
+                                                'CONDENSER FAN TURNS BUT COPPER PIPE IS COLD AND NOT COOLING (REFRIGERANT/TECHNICAL ISSUE).',
+                                          ),
                                         ),
                                       ),
-                                    ),
+                                    ].divide(SizedBox(width: 16.0)),
                                   ),
                                 ].divide(SizedBox(height: 16.0)),
                               ),

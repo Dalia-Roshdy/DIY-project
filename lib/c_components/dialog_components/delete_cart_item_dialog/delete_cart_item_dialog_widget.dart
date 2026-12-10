@@ -196,12 +196,12 @@ class _DeleteCartItemDialogWidgetState
                               .where((e) => e.specType != Parts.TOOL.name)
                               .toList()
                               .isNotEmpty)) {
-                            logFirebaseEvent('Button_close_dialog_drawer_etc');
-                            Navigator.pop(context);
                             logFirebaseEvent('Button_update_app_state');
                             FFAppState().Cart = CartStruct();
                             logFirebaseEvent('Button_custom_action');
                             await actions.calculateCartTotal();
+                            logFirebaseEvent('Button_close_dialog_drawer_etc');
+                            Navigator.pop(context);
                             logFirebaseEvent('Button_navigate_to');
                             if (Navigator.of(context).canPop()) {
                               context.pop();

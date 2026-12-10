@@ -764,6 +764,133 @@ extension QueryExtension on Query {
           : where(field, arrayContainsAny: list);
 }
 
+/// Null-safe Filter constructor for nested AND/OR filter groups. Returns null
+/// when no operator has a value, mirroring Query.where, which simply adds no
+/// condition in that case. The raw Filter constructor throws in release
+/// instead ("Exactly one operator must be specified").
+Filter? ffFilter(
+  String field, {
+  Object? isEqualTo,
+  Object? isNotEqualTo,
+  Object? isLessThan,
+  Object? isLessThanOrEqualTo,
+  Object? isGreaterThan,
+  Object? isGreaterThanOrEqualTo,
+  Object? arrayContains,
+  bool? isNull,
+}) {
+  if (isEqualTo != null) return Filter(field, isEqualTo: isEqualTo);
+  if (isNotEqualTo != null) return Filter(field, isNotEqualTo: isNotEqualTo);
+  if (isLessThan != null) return Filter(field, isLessThan: isLessThan);
+  if (isLessThanOrEqualTo != null) {
+    return Filter(field, isLessThanOrEqualTo: isLessThanOrEqualTo);
+  }
+  if (isGreaterThan != null) return Filter(field, isGreaterThan: isGreaterThan);
+  if (isGreaterThanOrEqualTo != null) {
+    return Filter(field, isGreaterThanOrEqualTo: isGreaterThanOrEqualTo);
+  }
+  if (arrayContains != null) return Filter(field, arrayContains: arrayContains);
+  if (isNull != null) return Filter(field, isNull: isNull);
+  return null;
+}
+
+Filter? ffFilterIn(String field, List? list) =>
+    (list?.isEmpty ?? true) ? null : Filter(field, whereIn: list);
+
+Filter? ffFilterNotIn(String field, List? list) =>
+    (list?.isEmpty ?? true) ? null : Filter(field, whereNotIn: list);
+
+Filter? ffFilterArrayContainsAny(String field, List? list) =>
+    (list?.isEmpty ?? true) ? null : Filter(field, arrayContainsAny: list);
+
+/// Filter.and / Filter.or take 30 FIXED POSITIONAL parameters (2 required),
+/// so a runtime-sized list cannot be passed to them directly. These helpers
+/// drop null children, collapse a single survivor, and pad to 30.
+Filter? ffAnd(List<Filter?> filters) => _ffCombine(filters, isAnd: true);
+
+Filter? ffOr(List<Filter?> filters) => _ffCombine(filters, isAnd: false);
+
+Filter? _ffCombine(List<Filter?> filters, {required bool isAnd}) {
+  final f = filters.whereType<Filter>().toList();
+  if (f.isEmpty) return null;
+  if (f.length == 1) return f.first;
+  if (f.length > 30) {
+    throw StateError(
+      'A filter group can contain at most 30 conditions (got ${f.length}).',
+    );
+  }
+  final p = List<Filter?>.filled(30, null)..setRange(0, f.length, f);
+  return isAnd
+      ? Filter.and(
+          p[0]!,
+          p[1]!,
+          p[2],
+          p[3],
+          p[4],
+          p[5],
+          p[6],
+          p[7],
+          p[8],
+          p[9],
+          p[10],
+          p[11],
+          p[12],
+          p[13],
+          p[14],
+          p[15],
+          p[16],
+          p[17],
+          p[18],
+          p[19],
+          p[20],
+          p[21],
+          p[22],
+          p[23],
+          p[24],
+          p[25],
+          p[26],
+          p[27],
+          p[28],
+          p[29])
+      : Filter.or(
+          p[0]!,
+          p[1]!,
+          p[2],
+          p[3],
+          p[4],
+          p[5],
+          p[6],
+          p[7],
+          p[8],
+          p[9],
+          p[10],
+          p[11],
+          p[12],
+          p[13],
+          p[14],
+          p[15],
+          p[16],
+          p[17],
+          p[18],
+          p[19],
+          p[20],
+          p[21],
+          p[22],
+          p[23],
+          p[24],
+          p[25],
+          p[26],
+          p[27],
+          p[28],
+          p[29]);
+}
+
+extension FFFilterGroupQueryExtension on Query {
+  /// Applies a composed group filter. A null filter means every leaf dropped,
+  /// i.e. no constraint.
+  Query whereOrNull(Filter? filter) => filter == null ? this : where(filter);
+}
+
 class FFFirestorePage<T> {
   final List<T> data;
   final Stream<List<T>>? dataStream;

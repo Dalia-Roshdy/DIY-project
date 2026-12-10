@@ -111,7 +111,7 @@ class _AHomePageWidgetState extends State<AHomePageWidget> {
                             thickness: 1.0,
                             color: FlutterFlowTheme.of(context).tertiary,
                           ),
-                          Expanded(
+                          Flexible(
                             child: Align(
                               alignment: AlignmentDirectional(-1.0, -1.0),
                               child: Padding(
@@ -150,9 +150,9 @@ class _AHomePageWidgetState extends State<AHomePageWidget> {
                               height: valueOrDefault<double>(
                                 MediaQuery.sizeOf(context).width <
                                         kBreakpointSmall
-                                    ? 25.0
-                                    : 15.0,
-                                15.0,
+                                    ? 10.0
+                                    : 10.0,
+                                10.0,
                               ),
                               decoration: BoxDecoration(
                                 border: Border.all(

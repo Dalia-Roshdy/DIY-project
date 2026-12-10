@@ -190,9 +190,9 @@ class _S01NavigatioBarWidgetState extends State<S01NavigatioBarWidget> {
                               FFAppState().updateCartStruct(
                                 (e) => e..cartItems = [],
                               );
-                              safeSetState(() {});
                               logFirebaseEvent('Icon_alert_dialog');
                               await showDialog(
+                                barrierDismissible: false,
                                 context: context,
                                 builder: (dialogContext) {
                                   return Dialog(
@@ -505,9 +505,9 @@ class _S01NavigatioBarWidgetState extends State<S01NavigatioBarWidget> {
                     FFAppState().updateCartStruct(
                       (e) => e..cartItems = [],
                     );
-                    safeSetState(() {});
                     logFirebaseEvent('Button-Profile_alert_dialog');
                     await showDialog(
+                      barrierDismissible: false,
                       context: context,
                       builder: (dialogContext) {
                         return Dialog(

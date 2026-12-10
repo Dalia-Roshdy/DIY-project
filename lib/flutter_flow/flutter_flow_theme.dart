@@ -156,9 +156,9 @@ abstract class FlutterFlowTheme {
 
 DeviceSize getDeviceSize(BuildContext context) {
   final width = MediaQuery.sizeOf(context).width;
-  if (width < 479) {
+  if (width < 500.0) {
     return DeviceSize.mobile;
-  } else if (width < 991) {
+  } else if (width < 1024.0) {
     return DeviceSize.tablet;
   } else {
     return DeviceSize.desktop;

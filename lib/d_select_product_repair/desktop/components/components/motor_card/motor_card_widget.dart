@@ -104,12 +104,8 @@ class _MotorCardWidgetState extends State<MotorCardWidget> {
                     decoration: BoxDecoration(
                       image: DecorationImage(
                         fit: BoxFit.cover,
-                        image: Image.network(
-                          getCORSProxyUrl(
-                            widget.img != ''
-                                ? widget.img
-                                : 'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/d-i-y-a-cweb-23yv9j/assets/wi3g2isaor5f/alternator-thumbnail-400.webp',
-                          ),
+                        image: Image.asset(
+                          'assets/images/alternator-thumbnail-400.webp',
                         ).image,
                       ),
                     ),
@@ -251,6 +247,8 @@ class _MotorCardWidgetState extends State<MotorCardWidget> {
                               if (widget.type == Parts.MOTOR.name)
                                 Text(
                                   '**  Shaft end - with the shaft pointing toward you',
+                                  textAlign: TextAlign.start,
+                                  maxLines: 3,
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -258,13 +256,14 @@ class _MotorCardWidgetState extends State<MotorCardWidget> {
                                             .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .primaryText,
-                                        fontSize: 12.0,
+                                        fontSize: 10.0,
                                         letterSpacing: 0.0,
-                                        lineHeight: 2.0,
+                                        lineHeight: 1.5,
                                         useGoogleFonts:
                                             !FlutterFlowTheme.of(context)
                                                 .bodyMediumIsCustom,
                                       ),
+                                  overflow: TextOverflow.visible,
                                 ),
                             ],
                           ),
